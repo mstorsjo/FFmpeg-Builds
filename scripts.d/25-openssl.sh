@@ -61,6 +61,12 @@ ffbuild_dockerbuild() {
             --cross-compile-prefix="$FFBUILD_CROSS_PREFIX"
             linux-aarch64
         )
+    elif [[ $TARGET == linuxarm32 ]]; then
+        myconf+=(
+            --openssldir=/etc/ssl
+            --cross-compile-prefix="$FFBUILD_CROSS_PREFIX"
+            linux-armv4
+        )
     else
         echo "Unknown target"
         return -1
