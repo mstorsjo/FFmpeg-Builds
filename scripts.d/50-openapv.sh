@@ -16,7 +16,7 @@ ffbuild_dockerdl() {
 ffbuild_dockerbuild() {
     mkdir build && cd build
 
-    if [[ $TARGET == *32 ]]; then
+    if [[ $TARGET == win32 ]] || [[ $TARGET == linux32 ]]; then
         export CFLAGS="$CFLAGS -msse -msse2"
         export CXXFLAGS="$CXXFLAGS -msse -msse2"
     fi
