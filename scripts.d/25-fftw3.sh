@@ -23,7 +23,7 @@ ffbuild_dockerbuild() {
         --with-incoming-stack-boundary=2
     )
 
-    if [[ $TARGET != *arm64 ]]; then
+    if [[ $TARGET != *arm64 ]] && [[ $TARGET != *arm32 ]]; then
         myconf+=(
             --enable-sse2
             --enable-avx
