@@ -44,6 +44,11 @@ ffbuild_dockerbuild() {
             OS=linux
             ARCH=aarch64
         )
+    elif [[ $TARGET == linuxarm32 ]]; then
+        myconf+=(
+            OS=linux
+            ARCH=armv7
+        )
     else
         echo "Unknown target"
         return -1
