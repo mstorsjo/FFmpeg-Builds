@@ -6,8 +6,9 @@ SCRIPT_COMMIT="eae1e8b9d12468059bdd7dee893508e470fa83d8"
 ffbuild_enabled() {
     [[ $VARIANT == lgpl* ]] && return -1
     [[ $TARGET == win32 ]] && return -1
-    # xavs2 aarch64 support is broken
+    # xavs2 arm/aarch64 support is broken
     [[ $TARGET == *arm64 ]] && return -1
+    [[ $TARGET == *arm32 ]] && return -1
     return 0
 }
 
