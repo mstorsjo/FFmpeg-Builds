@@ -13,6 +13,7 @@ ffbuild_enabled() {
     [[ $ADDINS_STR == *5.0* && $TARGET == win* ]] && return -1
     [[ $ADDINS_STR == *5.1* && $TARGET == win* ]] && return -1
     [[ $ADDINS_STR == *6.0* && $TARGET == win* ]] && return -1
+    [[ $TARGET == linuxarm32 ]] && return -1
     return 0
 }
 
