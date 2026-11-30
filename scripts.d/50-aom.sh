@@ -10,6 +10,8 @@ ffbuild_depends() {
 
 ffbuild_enabled() {
     [[ $TARGET == winarm64 ]] && return -1
+    # The NEON intrinsics fail to build with GCC for arm
+    [[ $TARGET == linuxarm32 ]] && return -1
     return 0
 }
 
