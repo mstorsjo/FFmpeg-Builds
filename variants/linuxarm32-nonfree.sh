@@ -1,3 +1,4 @@
 #!/bin/bash
-echo "This target isn't supported as a full build target, only for building a base image."
-exit 1
+source "$(dirname "$BASH_SOURCE")"/linuxarm32-gpl.sh
+FF_CONFIGURE="--enable-nonfree $FF_CONFIGURE"
+LICENSE_FILE=""
