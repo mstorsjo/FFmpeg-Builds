@@ -5,6 +5,8 @@ SCRIPT_COMMIT="217c4f9b88a06513afb7ea44d55b832d6618f80c"
 
 ffbuild_enabled() {
     [[ $VARIANT == lgpl* ]] && return -1
+    # x265 fails to cross compile for arm - it tries to use -mcpu=native.
+    [[ $TARGET == linuxarm32 ]] && return -1
     return 0
 }
 
