@@ -28,7 +28,6 @@ ffbuild_dockerbuild() {
         -Dfuzz=disabled
         -Dcheckasm=disabled
         -Dfontconfig=enabled
-        -Dasm=enabled
         -Dlibunibreak=enabled
     )
 
@@ -44,6 +43,12 @@ ffbuild_dockerbuild() {
     else
         echo "Unknown target"
         return -1
+    fi
+
+    if [[ $TARGET != linuxarm32 ]]; then
+        myconf+=(
+            -Dasm=enabled
+ k       )
     fi
 
     export CFLAGS="$CFLAGS -Dread_file=libass_internal_read_file"
