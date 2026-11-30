@@ -28,7 +28,10 @@ runs:
         set -eo pipefail
         shopt -s nullglob
         declare -A SRCS
-        for F in "$RUNNER_TEMP"/imgmerge/*/image; do
+        # download-artifact extracts straight into the path (no per-artifact
+        # subdirectory) when the pattern matches only a single artifact.
+        for F in "$RUNNER_TEMP"/imgmerge/image "$RUNNER_TEMP"/imgmerge/*/image; do
+          [ -e "$F" ] || continue
           REF="$(<"$F")"
           SRCS["${REF%:*}"]+=" ${REF}"
         done
